@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>DREAM ARCHIVE</title>
+
+<style>
+
+body {
+    background-color: white;
+    font-family: monospace;
+    padding: 40px;
+}
+
+.line {
+    font-size: 40px;
+    margin-left: 200px;
+    margin-top: 50px;
+}
+
+.red {
+    color: red;
+}
+
+.crimson {
+    color: crimson;
+}
+
+.deleted {
+    text-decoration: line-through;
+}
+.cursor {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+
+}
+#enterButton{
+    display: none;
+    background-color:black;
+    color: crimson;
+    border: 1px solid crimson;
+    padding: 15px 30px;
+    font-size:25px;
+
+    margin-left:200px;
+    margin-top:50px;
+
+    font-family: monospace;
+}
+#warningMessage {
+
+    color: red;
+    text-shadow: 0px 0px 10px red;
+    font-size: 35px;
+    margin-left: 200px;
+    margin-top: 50px;
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div id="line1" class="line red"></div>
+<div id="line2" class="line crimson"></div>
+<div id="line3" class="line crimson deleted"></div>
+<div class="line crimson">
+    <span class="cursor">█</span>
+</div>
+<button id="enterButton" onclick="showWarning()">ENTER</button>
+<div id="warningMessage"></div>
+<div id="cursorline" class="line crimson"></div>
+
+<script>
+
+const texts = [
+    "[SYSTEM WARNING]",
+    "오염된 기록이 감지되었습니다.",
+    "열람을 계속하시겠습니까?"
+];
+
+const ids = ["line1", "line2", "line3"];
+
+let currentLine = 0;
+let currentChar = 0;
+
+function typeLine() {
+
+    if(currentLine < texts.length) {
+
+        let target = document.getElementById(ids[currentLine]);
+
+        target.innerHTML += texts[currentLine].charAt(currentChar);
+
+        currentChar++;
+
+        if(currentChar < texts[currentLine].length) {
+
+            setTimeout(typeLine, 100);
+
+        } else {
+
+            currentLine++;
+            currentChar = 0;
+
+            setTimeout(typeLine, 500);
+
+        }
+
+    }
+    else{
+        document.getElementById("enterButton").style.display="block"
+    }
+}
+
+typeLine();
+function showWarning() {
+    document.getElementById("line1").style.display="none";
+    document.getElementById("line2").style.display="none"
+    document.getElementById("line3").style.display="none"
+    document.getElementById("cursorline").style.display = "none"
+    document.getElementById("enterButton").style.display = "none";
+const text = [
+    "WARNING.사용자 정신 오염 감지"
+]
+const warningText = "WARNING. 사용자 정신 오염 감지.";
+let warningIndex = 0;
+
+function warningTyping() {
+
+    if(warningIndex < warningText.length) {
+
+        document.getElementById("warningMessage").innerHTML +=
+        warningText.charAt(warningIndex);
+
+        warningIndex++;
+
+        setTimeout(warningTyping, 100);
+
+    }
+
+}
+
+warningTyping();
+}
+
+</script>
+
+</body>
+</html>
